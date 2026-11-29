@@ -7,17 +7,12 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FinanceController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\RekeningBankController;
-use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 
 Route::get('/', function () {
-    return Inertia::render('Welcome', [
-        'canLogin' => Route::has('login'),
-        'canRegister' => Route::has('register'),
-        'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION,
-    ]);
+    return auth()->check()
+        ? redirect()->route('dashboard')
+        : redirect()->route('login');
 });
 
 // ==========================================
@@ -95,7 +90,7 @@ Route::middleware(['auth', 'role:kasir'])->group(function () {
 
     // Halaman Transaksi Kasir
     Route::get('/cashier/transaksi', [MenuController::class, 'cashierIndex'])
-    ->name('cashier.transactions.index');
+        ->name('cashier.transactions.index');
 
     // Menyimpan Transaksi
     Route::post('/transaksi', [TransaksiController::class, 'store'])
@@ -111,6 +106,7 @@ Route::middleware(['auth', 'role:admin,kasir'])->group(function () {
     Route::post('/transaksi/{transaksi}/batalkan', [TransaksiController::class, 'batalkan'])
         ->name('transaksi.batalkan');
 });
+
 Route::middleware(['auth', 'role:admin,kasir'])
     ->prefix('notifications')
     ->name('notifications.')
