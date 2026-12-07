@@ -16,6 +16,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Percayai reverse proxy EthioDeploy agar protokol HTTPS, session, dan IP rate-limiter terbaca akurat
+        $middleware->trustProxies(at: '*');
+
         $middleware->web(append: [
             SecurityHeadersMiddleware::class,
             HandleInertiaRequests::class,
