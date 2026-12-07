@@ -72,6 +72,7 @@ const {
     formatPrice,
     openAddModal,
     openEditModal,
+    closeMenuModal,
     saveMenu,
     confirmDelete,
     confirmToggleStatus,
@@ -166,7 +167,7 @@ const {
             :categories="categories"
             :save-menu="saveMenu"
             :handle-image-upload="handleImageUpload"
-            @close="showModal = false"
+            @close="closeMenuModal"
         />
 
         <!-- DELETE CONFIRMATION MODAL -->

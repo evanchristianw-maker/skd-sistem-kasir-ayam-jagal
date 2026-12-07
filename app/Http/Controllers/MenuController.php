@@ -4,10 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Menu;
 use App\Models\RekeningBank;
-use Inertia\Inertia;
-use Inertia\Response;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class MenuController extends Controller
 {
@@ -25,7 +25,7 @@ class MenuController extends Controller
                 'price' => (float) $menu->harga,
                 'status' => $menu->status_menu,
                 'image' => $menu->gambar
-                    ? Storage::disk('public')->url($menu->gambar)
+                    ? '/storage/'.ltrim($menu->gambar, '/')
                     : '',
             ];
         });
@@ -129,7 +129,7 @@ class MenuController extends Controller
     public function toggleStatus(Menu $menu)
     {
         $menu->update([
-            'status_menu' => !$menu->status_menu,
+            'status_menu' => ! $menu->status_menu,
         ]);
 
         return redirect()
@@ -153,7 +153,7 @@ class MenuController extends Controller
                     'category' => $menu->kategori,
                     'price' => (float) $menu->harga,
                     'image' => $menu->gambar
-                        ? Storage::disk('public')->url($menu->gambar)
+                        ? '/storage/'.ltrim($menu->gambar, '/')
                         : '',
                 ];
             });

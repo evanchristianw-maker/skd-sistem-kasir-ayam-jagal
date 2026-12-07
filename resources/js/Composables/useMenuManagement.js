@@ -109,6 +109,12 @@ export default function useMenuManagement(initialMenus = []) {
         showModal.value = true;
     }
 
+    function closeMenuModal() {
+        clearImagePreview();
+        form.value = emptyForm();
+        showModal.value = false;
+    }
+
     // OPEN EDIT MODAL
     function openEditModal(menu) {
         clearImagePreview();
@@ -153,10 +159,7 @@ export default function useMenuManagement(initialMenus = []) {
 
             onSuccess: (response) => {
                 sync(response);
-
-                showModal.value = false;
-                clearImagePreview();
-                form.value = emptyForm();
+                closeMenuModal();
             },
 
             onError: (errors) => {
@@ -278,6 +281,7 @@ export default function useMenuManagement(initialMenus = []) {
 
         openAddModal,
         openEditModal,
+        closeMenuModal,
         saveMenu,
 
         confirmDelete,

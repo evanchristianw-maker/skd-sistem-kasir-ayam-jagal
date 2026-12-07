@@ -1,5 +1,5 @@
 ﻿<script setup>
-import { ref, watch, nextTick, onBeforeUnmount } from "vue";
+import { ref, computed, watch, nextTick, onBeforeUnmount } from "vue";
 const props = defineProps({
     showModal: {
         type: Boolean,
@@ -31,6 +31,9 @@ const emit = defineEmits(["close"]);
 
 const modalRef = ref(null);
 const previousActiveElement = ref(null);
+const hasImagePreview = computed(
+    () => typeof props.form.image === "string" && props.form.image.trim() !== "",
+);
 
 const closeModal = () => emit("close");
 
@@ -228,8 +231,9 @@ onBeforeUnmount(() => {
                             @change="handleImageUpload"
                         />
 
-                        <div v-if="form.image" class="preview-container">
+                        <div v-if="hasImagePreview" class="preview-container">
                             <img
+                                v-if="hasImagePreview"
                                 :src="form.image"
                                 class="image-preview"
                                 alt="Preview foto menu"
